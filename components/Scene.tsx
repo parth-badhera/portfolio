@@ -20,24 +20,26 @@ const CameraController: React.FC<{ activeSection: ChessPieceType }> = ({ activeS
   useEffect(() => {
     if (!controls) return;
 
-    const camPositions = {
+    const camPositions: Record<ChessPieceType, [number, number, number]> = {
       NONE: [8, 6, 10],
 
       KING: [2, 3, 4],
       QUEEN: [4, 3, 3],
       ROOK: [-5, 3, -3],
       KNIGHT: [6, 4, 2],
-      PAWN: [3, 2.5, 6],
+      PAWN: [0, 3, 6],
+      BISHOP: [-2, 3, 4],
     };
 
-    const targets = {
+    const targets: Record<ChessPieceType, [number, number, number]> = {
       NONE: [0, 0, 0],
 
-      KING: [0, 0.6, 0],
-      QUEEN: [2, 0.6, 0],
-      ROOK: [-3, 0.6, -3],
-      KNIGHT: [3, 0.6, 2],
-      PAWN: [0, 0.6, 3],
+      KING: [-0.5, 0, -0.5],
+      QUEEN: [1.5, 0, -0.5],
+      ROOK: [-3.5, 0, -3.5],
+      KNIGHT: [3.5, 0, 1.5],
+      PAWN: [-0.5, 0, 2.5],
+      BISHOP: [-1.5, 0, 1.5],
     };
 
     gsap.to(camera.position, {
@@ -73,7 +75,6 @@ export const Scene: React.FC<SceneProps> = ({
       camera={{ position: [8, 6, 10], fov: 50 }}
       style={{ width: '100%', height: '100%' }}
     >
-      {/* Controls */}
       <OrbitControls
         makeDefault
         enableDamping
@@ -97,10 +98,11 @@ export const Scene: React.FC<SceneProps> = ({
       <Chessboard />
 
       {/* ================= PORTFOLIO PIECES ================= */}
+      {/* All pieces aligned to board squares */}
 
-      {/* KING → About Me */}
+      {/* KING → About */}
       <Piece
-        position={[0, 0.6, 0]}
+        position={[-0.5, 0, -0.5]}
         type={ChessPieceType.KING}
         pieceColor="white"
         isActive={activeSection === ChessPieceType.KING}
@@ -110,7 +112,7 @@ export const Scene: React.FC<SceneProps> = ({
 
       {/* QUEEN → Skills */}
       <Piece
-        position={[2, 0.6, 0]}
+        position={[1.5, 0, -0.5]}
         type={ChessPieceType.QUEEN}
         pieceColor="white"
         isActive={activeSection === ChessPieceType.QUEEN}
@@ -120,7 +122,7 @@ export const Scene: React.FC<SceneProps> = ({
 
       {/* ROOK → Projects */}
       <Piece
-        position={[-3, 0.6, -3]}
+        position={[-3.5, 0, -3.5]}
         type={ChessPieceType.ROOK}
         pieceColor="white"
         isActive={activeSection === ChessPieceType.ROOK}
@@ -130,7 +132,7 @@ export const Scene: React.FC<SceneProps> = ({
 
       {/* KNIGHT → Hobbies */}
       <Piece
-        position={[3, 0.6, 2]}
+        position={[3.5, 0, 1.5]}
         type={ChessPieceType.KNIGHT}
         pieceColor="white"
         isActive={activeSection === ChessPieceType.KNIGHT}
@@ -140,12 +142,22 @@ export const Scene: React.FC<SceneProps> = ({
 
       {/* PAWN → Growth */}
       <Piece
-        position={[0, 0.6, 3]}
+        position={[-0.5, 0, 2.5]}
         type={ChessPieceType.PAWN}
         pieceColor="white"
         isActive={activeSection === ChessPieceType.PAWN}
         onClick={() => onPieceClick(ChessPieceType.PAWN)}
         label="Growth"
+      />
+
+      {/* BISHOP → TBD */}
+      <Piece
+        position={[-1.5, 0, 1.5]}
+        type={ChessPieceType.BISHOP}
+        pieceColor="white"
+        isActive={activeSection === ChessPieceType.BISHOP}
+        onClick={() => onPieceClick(ChessPieceType.BISHOP)}
+        label="Bishop"
       />
 
     </Canvas>
